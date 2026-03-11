@@ -1,14 +1,21 @@
-package com.example.SpringBoot;
+package com.example.springboot;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class Application {
-	public static void main(String[] args) {
-		System.out.println("Hello World");
-		SpringApplication.run(Application.class, args);
-		System.out.println("Checking context ");
-	}
+    private static final Logger log = LoggerFactory.getLogger(Application.class);
 
+    public static void main(String[] args) {
+
+        log.info("Application is starting...");
+
+        SpringApplication.run(Application.class, args);
+        
+        log.warn("This is a warning message.");
+        log.info("Application started successfully!");
+    }
 }
